@@ -1,7 +1,6 @@
 import express from "express";
 import studentRoutes from "./routes/students.js";
 import moduleRoutes from "./routes/modules.js";
-import moduleSummaryRoutes from "./routes/module-summary.js";
 import { checkConnection } from "./db.js";
 
 const app = express();
@@ -12,7 +11,6 @@ app.use(express.static("public"));
 
 app.use("/api/students", studentRoutes);
 app.use("/api/modules", moduleRoutes);
-app.use("/api/modules-summary", moduleSummaryRoutes);
 
 // No route matched
 app.use((req, res) => {

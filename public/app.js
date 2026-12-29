@@ -82,7 +82,7 @@ async function loadAll() {
     const [studentRes, summaryRes, modulesRes] = await Promise.all([
       fetch(`/api/students?${params}`),
       fetch("/api/students/summary"),
-      fetch("/api/modules-summary")
+      fetch("/api/modules/summary")
     ]);
     const [students, summary, modules] = await Promise.all([
       readJson(studentRes), readJson(summaryRes), readJson(modulesRes)
