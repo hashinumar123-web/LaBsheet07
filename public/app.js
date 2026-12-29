@@ -43,7 +43,6 @@ function makeCell(row, value) {
 }
 
 function showStudents(students) {
-  allStudents = students;
   rows.textContent = "";
   for (const student of students) {
     const tr = document.createElement("tr");
@@ -88,6 +87,7 @@ async function loadAll() {
     const [students, summary, modules] = await Promise.all([
       readJson(studentRes), readJson(summaryRes), readJson(modulesRes)
     ]);
+    allStudents = students;
     showStudents(students);
     document.getElementById("count").textContent = summary.count;
     document.getElementById("average").textContent = summary.average;
@@ -167,7 +167,10 @@ document.getElementById("sort").addEventListener("change", loadAll);
 document.getElementById("order").addEventListener("change", loadAll);
 document.getElementById("search").addEventListener("input", (event) => {
   const term = event.target.value.trim().toLowerCase();
-  showStudents(allStudents.filter(s => s.name.toLowerCase().includes(term)));
+  const filtered = term === ""
+    ? allStudents
+    : allStudents.filter(student => student.name.toLowerCase().includes(term));
+  showStudents(filtered);
 });
 
 async function startApp() {
